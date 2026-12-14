@@ -1085,6 +1085,10 @@ const SystemSettings = {
       CerebrasApiKey: !!process.env.CEREBRAS_API_KEY,
       CerebrasModelPref: process.env.CEREBRAS_MODEL_PREF,
 
+      // Logits Keys
+      LogitsApiKey: !!process.env.LOGITS_API_KEY,
+      LogitsModelPref: process.env.LOGITS_MODEL_PREF,
+
       // Google Vertex AI Keys
       VertexAiLLMApiKey: !!process.env.VERTEX_AI_LLM_API_KEY,
       VertexAiLLMProjectId: process.env.VERTEX_AI_LLM_PROJECT_ID,

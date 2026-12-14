@@ -50,6 +50,7 @@ const SUPPORT_CUSTOM_MODELS = [
   "embedded_lemonade-all",
   "minimax",
   "cerebras",
+  "logits",
   "omlx",
   "bedrock",
   "generic-openai",
@@ -205,6 +206,8 @@ async function getCustomModels(
       return await getMinimaxModels(apiKey);
     case "cerebras":
       return await getCerebrasModels();
+    case "logits":
+      return await getLogitsModels();
     case "bedrock":
       return await getBedrockModels(apiKey, options);
     case "vertex":
@@ -1323,6 +1326,37 @@ async function getCerebrasModels() {
   } catch (e) {
     console.error(`Cerebras:getCerebrasModels`, e.message);
     return { models: [], error: "Could not fetch Cerebras Models" };
+  }
+}
+
+/**
+ * Use the public Logits model catalog to fetch the available models.
+ * Listing models does not require an API key.
+ * @returns {Promise<{models: Array<{id: string, organization: string, name: string}>, error: string | null}>}
+ */
+async function getLogitsModels() {
+  try {
+    const models = await fetch("https://api.logits.com/models")
+      .then((response) => {
+        if (!response.ok)
+          throw new Error(`Logits:listModels ${response.statusText}`);
+        return response.json();
+      })
+      .then(({ data = [] }) => {
+        return data.map((model) => ({
+          id: model.id,
+          name: model.name ?? model.id,
+          organization: model.id.split("/")[0] ?? "Logits",
+        }));
+      })
+      .catch((error) => {
+        console.error(`Logits:listModels`, error.message);
+        return [];
+      });
+    return { models, error: null };
+  } catch (e) {
+    console.error(`Logits:getLogitsModels`, e.message);
+    return { models: [], error: "Could not fetch Logits Models" };
   }
 }
 

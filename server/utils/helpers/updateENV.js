@@ -873,6 +873,16 @@ const KEY_MAPPING = {
     checks: [isNotEmpty],
   },
 
+  // Logits Options
+  LogitsApiKey: {
+    envKey: "LOGITS_API_KEY",
+    checks: [isNotEmpty],
+  },
+  LogitsModelPref: {
+    envKey: "LOGITS_MODEL_PREF",
+    checks: [isNotEmpty],
+  },
+
   // Google Vertex AI Options
   VertexAiLLMApiKey: {
     envKey: "VERTEX_AI_LLM_API_KEY",
@@ -1272,6 +1282,7 @@ function supportedLLM(input = "") {
     ...require("../AiProviders/embeddedLemonade/config").supportedProviders(),
     "minimax",
     "cerebras",
+    "logits",
     "omlx",
     "anythingllm-router",
     "vertex",

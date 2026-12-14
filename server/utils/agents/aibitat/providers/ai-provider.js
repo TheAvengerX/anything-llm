@@ -495,6 +495,14 @@ class Provider {
           apiKey: process.env.CEREBRAS_API_KEY || null,
           ...config,
         });
+      case "logits":
+        return new ChatOpenAI({
+          configuration: {
+            baseURL: "https://api.logits.com/v1",
+          },
+          apiKey: process.env.LOGITS_API_KEY || null,
+          ...config,
+        });
       // OSS Model Runners
       // case "anythingllm_ollama":
       //   return new ChatOllama({

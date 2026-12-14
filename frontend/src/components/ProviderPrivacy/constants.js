@@ -47,6 +47,7 @@ import LemonadeLogo from "@/media/llmprovider/lemonade.png";
 import OMLXLogo from "@/media/llmprovider/omlx.png";
 import MinimaxLogo from "@/media/llmprovider/minimax.png";
 import CerebrasLogo from "@/media/llmprovider/cerebras.png";
+import LogitsLogo from "@/media/llmprovider/logits.png";
 
 const LLM_PROVIDER_PRIVACY_MAP = {
   openai: {
@@ -271,6 +272,11 @@ const LLM_PROVIDER_PRIVACY_MAP = {
     name: "Cerebras",
     policyUrl: "https://www.cerebras.ai/privacy-policy",
     logo: CerebrasLogo,
+  },
+  logits: {
+    name: "Logits",
+    policyUrl: "https://logits.com/privacy",
+    logo: LogitsLogo,
   },
 };
 

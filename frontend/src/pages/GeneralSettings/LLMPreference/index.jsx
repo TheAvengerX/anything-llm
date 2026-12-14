@@ -42,6 +42,7 @@ import SambaNovaLogo from "@/media/llmprovider/sambanova.png";
 import LemonadeLogo from "@/media/llmprovider/lemonade.png";
 import MinimaxLogo from "@/media/llmprovider/minimax.png";
 import CerebrasLogo from "@/media/llmprovider/cerebras.png";
+import LogitsLogo from "@/media/llmprovider/logits.png";
 import OMLXLogo from "@/media/llmprovider/omlx.png";
 
 import PreLoader from "@/components/Preloader";
@@ -84,6 +85,7 @@ import LemonadeOptions from "@/components/LLMSelection/LemonadeOptions";
 import { withEmbeddedLemonade } from "@/components/LLMSelection/EmbeddedLemonadeOptions";
 import MinimaxOptions from "@/components/LLMSelection/MinimaxOptions";
 import CerebrasLLMOptions from "@/components/LLMSelection/CerebrasLLMOptions";
+import LogitsLLMOptions from "@/components/LLMSelection/LogitsLLMOptions";
 
 import LLMItem from "@/components/LLMSelection/LLMItem";
 import CTAButton from "@/components/lib/CTAButton";
@@ -414,6 +416,14 @@ export const AVAILABLE_LLM_PROVIDERS = [
     options: (settings) => <CerebrasLLMOptions settings={settings} />,
     description: "Run models at instant speed on Cerebras inference.",
     requiredConfig: ["CerebrasApiKey"],
+  },
+  {
+    name: "Logits",
+    value: "logits",
+    logo: LogitsLogo,
+    options: (settings) => <LogitsLLMOptions settings={settings} />,
+    description: "Run open-weight models on Logits inference.",
+    requiredConfig: ["LogitsApiKey"],
   },
   {
     name: "oMLX",
